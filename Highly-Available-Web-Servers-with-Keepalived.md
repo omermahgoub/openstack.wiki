@@ -21,3 +21,31 @@ On each of these servers, you will need a non-root user configured with sudo acc
 ## Lab Setup
 ![](https://github.com/omermahgoub/openstack/blob/master/Docs/Images/Highly%20Available%20Web%20Servers%20with%20Keepalived.png)      
 
+
+## Finding Private IP Addresses
+
+The easiest way to find your private IP address is to use curl to grab the private IP address from the instance metadata service. This command should be run from within your instance. On each instance, type:
+
+`curl -sS http://169.254.169.254/latest/meta-data/local-ipv4 && echo`
+
+## Finding Floating IP Address
+
+The easiest, least error-prone way of grabbing the floating IP value is straight from the instance metadata service. Using curl, you can reach out to this endpoint on each of your servers by typing:
+
+`curl -sS http://169.254.169.254/latest/meta-data/public-ipv4 && echo`
+
+## Install and Configure the Web Server
+After gathering the data above, we can move on to configuring our services.
+
+We will start off by setting up our backend web servers. Both of these servers will serve exactly the same content. They will only accept web connections over their private IP addresses. This will help ensure that traffic is directed through one of the two HAProxy servers we will be configuring later.
+
+Setting up web servers behind a load balancer allows us to distribute the request burden among some number identical web servers. As our traffic needs change, we can easily scale to meet the new demands by adding or removing web servers from this tier.
+### Installing Nginx
+We will be installing nginx on our web serving machines to provide this functionality.
+
+Start off by logging in with your sudo user to the two machines that you wish to use as the web servers. Update the local package index on each of your web servers and install Nginx by typing:
+
+`sudo apt-get update`
+
+`sudo apt-get install nginx`
+
