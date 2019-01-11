@@ -1,4 +1,3 @@
-# Preface
 
 High availability is a function of system design that allows an application to automatically restart or reroute work to another capable system in the event of a failure. In terms of servers, there are a few different technologies needed to set up a highly available system. There must be a component that can redirect the work and there must be a mechanism to monitor for failure and transition the system if an interruption is detected.
 
@@ -14,5 +13,11 @@ The following steps provide an example of how to use a VIP in Openstack to suppo
 
 We will configure a floating IP address that can be moved with the VIP between two capable web servers.
 
+## Prerequisites
+In order to complete this guide, you will need to create four Ubuntu 16.04 servers in your [Bluvalt](https://cloud.bluvalt.com/) account. All of the servers must be located within the same datacenter and should have private networking enabled.
 
+On each of these servers, you will need a non-root user configured with sudo access.
+
+## Lab Setup
+![](https://github.com/omermahgoub/openstack/blob/master/Docs/Images/Highly%20Available%20Web%20Servers%20with%20Keepalived.png)      
 
