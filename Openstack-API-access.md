@@ -58,13 +58,14 @@ pip install python-openstackclient
 ```
 In order to use the openstack CLI client, it is recommended to use environment variables stored in a file with your credentials. Keep these files secured as they'll contain sensitive information. Start by creating a file with the following contents depending on the datacenter that your tenant resides in.
 
-### RUH1
+### OpenRC file:
+You can download rc file sample for RUH1 from [here](https://github.com/omermahgoub/openstack/blob/master/API/ruh1)
 
-### RUH2
+You can download rc file sample for RUH2 from [here](https://github.com/omermahgoub/openstack/blob/master/API/ruh2)
 
-### JED1
+You can download rc file sample for JED1 from [here](https://github.com/omermahgoub/openstack/blob/master/API/jed1)
 
-You'll need to source the file before issuing commands. Supposing that the file is named openrc. You can use these commands to list the servers in your tenant.
+Next, you'll need to source the file before issuing commands. Supposing that the file is named openrc. You can use these commands to list the servers in your tenant.
 
 ```
 source openrc
